@@ -9,11 +9,11 @@ import lombok.Data;
 public class OrderTopping {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     @ManyToOne
     @JoinColumn(name = "item_id")
     private OrderItem orderItem;
 
-    private Long ingredient_id;
+    private Integer ingredient_id;
 }

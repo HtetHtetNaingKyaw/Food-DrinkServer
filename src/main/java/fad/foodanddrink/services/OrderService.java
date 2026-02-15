@@ -19,35 +19,42 @@ public class OrderService {
 
     @Transactional
     public Order placeOrder(OrderRequest request) {
-        // 1. Order အရင်သိမ်းမယ်
         Order order = new Order();
-        order.setCustomerName(request.customerName);
+
+        order.setCustomer_name(request.customerName);
         order.setAddress(request.address);
         order.setPhone(request.phone);
-        order.setPaymentMethod(request.paymentMethod);
-        order.setTotalAmount(request.totalAmount);
+        order.setTotal_amount(request.totalAmount);
 
         List<OrderItem> orderItems = new ArrayList<>();
 
-        for (OrderRequest.ItemRequest itemReq : request.items) {
-            OrderItem item = new OrderItem();
-            item.setOrder(order);
-            item.setProductId(itemReq.productId);
-            item.setQuantity(itemReq.quantity);
+        if (request.items != null) {
+            for (OrderRequest.ItemRequest itemReq : request.items) {
+                OrderItem item = new OrderItem();
+                item.setOrder(order);
+                item.setProduct_id(itemReq.productId);
+                item.setQuantity(itemReq.quantity);
 
-
-            List<OrderTopping> toppings = new ArrayList<>();
-            for (Long toppingId : itemReq.toppingIds) {
-                OrderTopping topping = new OrderTopping();
-                topping.setOrderItem(item);
-                topping.setIngredientId(toppingId);
-                toppings.add(topping);
+                List<OrderTopping> toppings = new ArrayList<>();
+                // ၄။ Topping IDs တွေကို Loop ပတ်မယ်
+                if (itemReq.toppingIds != null) {
+                    for (Integer toppingId : itemReq.toppingIds) {
+                        OrderTopping topping = new OrderTopping();
+                        topping.setOrderItem(item);
+                        topping.setIngredient_id(toppingId);
+                        toppings.add(topping);
+                    }
+                }
+                item.setToppings(toppings);
+                orderItems.add(item);
             }
-            item.setToppings(toppings);
-            orderItems.add(item);
         }
 
         order.setItems(orderItems);
-        return orderRepo.save(order); // Cascade.ALL ကြောင့် တစ်ခါတည်း အကုန်သိမ်းသွားမယ်
+
+        return orderRepo.save(order);
+    }
+    public List<Order> getAllOrders() {
+        return orderRepo.findAllOrdersSorted();
     }
 }

@@ -12,15 +12,16 @@ import java.util.List;
 public class Order {
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private Long orderId;
-        private String customerName;
+        private Integer order_id;
+        private String customer_name;
         private String address;
         private String phone;
-        private String paymentMethod;
-        private String transactionImage;
-        private Double totalAmount;
-        private String status = "PENDING";
-        private LocalDateTime orderDate = LocalDateTime.now();
+        private Double total_amount;
+
+        @Enumerated(EnumType.STRING)
+        @Column(columnDefinition = "ENUM('Pending', 'Confirmed', 'Cancelled')")
+        private OrderStatus status = OrderStatus.Pending;
+        private LocalDateTime order_date = LocalDateTime.now();
 
         @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
         private List<OrderItem> items;

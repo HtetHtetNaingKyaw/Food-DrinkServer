@@ -1,5 +1,6 @@
 package fad.foodanddrink.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -11,14 +12,15 @@ import java.util.List;
 public class OrderItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long item_id;
+    private int item_id;
 
     @ManyToOne
     @JoinColumn(name = "order_id")
+    @JsonBackReference
     private Order order;
 
-    private Long product_id;
-    private Integer quantity;
+    private int product_id;
+    private int quantity;
 
     @OneToMany(mappedBy = "orderItem", cascade = CascadeType.ALL)
     private List<OrderTopping> toppings;

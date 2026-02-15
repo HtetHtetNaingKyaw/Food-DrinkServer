@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/orders")
 @CrossOrigin("*")
@@ -17,11 +19,21 @@ public class OrderController {
 
     @PostMapping
     public ResponseEntity<?> createOrder(@RequestBody OrderRequest request) {
+
+        if (request.items == null || request.items.isEmpty()) {
+            return ResponseEntity.badRequest().body("Error: Cart is empty!");
+        }
+
         try {
             Order savedOrder = orderService.placeOrder(request);
-            return ResponseEntity.ok(savedOrder);
+            return ResponseEntity.status(201).body(savedOrder);
         } catch (Exception e) {
-            return ResponseEntity.status(500).body("Error: " + e.getMessage());
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Order creation failed: " + e.getMessage());
         }
+    }
+    @GetMapping
+    public ResponseEntity<List<Order>> getAllOrders() {
+        return ResponseEntity.ok(orderService.getAllOrders());
     }
 }

@@ -12,7 +12,7 @@ import java.util.Map;
 public class ProductIngredient {
 
     @Autowired
-    private fad.foodanddrink.service.IngredientService piService;
+    private fad.foodanddrink.services.IngredientService piService;
 
     @PostMapping("/link")
     public void link(@RequestBody Map<String, Object> payload) {

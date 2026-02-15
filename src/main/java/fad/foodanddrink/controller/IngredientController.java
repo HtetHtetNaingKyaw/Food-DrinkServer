@@ -1,7 +1,7 @@
 package fad.foodanddrink.controller;
 
 import fad.foodanddrink.model.Ingredient;
-import fad.foodanddrink.service.IngredientService;
+import fad.foodanddrink.services.IngredientService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

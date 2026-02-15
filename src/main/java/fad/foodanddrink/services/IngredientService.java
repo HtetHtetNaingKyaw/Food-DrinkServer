@@ -1,4 +1,4 @@
-package fad.foodanddrink.service;
+package fad.foodanddrink.services;
 
 import fad.foodanddrink.model.Ingredient;
 import fad.foodanddrink.model.Product;
